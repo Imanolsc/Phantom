@@ -1,7 +1,7 @@
 /* Service worker mínimo: permite instalar Phantom en el móvil y abrirla sin conexión.
    Siempre intenta primero la red (así ves la última versión) y usa la copia solo si no hay conexión.
    Nunca guarda en caché las llamadas a Supabase. */
-const CACHE = 'phantom-v6';
+const CACHE = 'phantom-v7';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

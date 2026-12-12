@@ -32,7 +32,7 @@ h3{font-size:16px;font-weight:750}
 .brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:22px;color:#fff;padding:0 10px;margin-bottom:35px;width:100%;text-align:left}
 .brand img{width:34px;height:34px;object-fit:contain}
 .side nav{display:grid;gap:5px}
-.side hr{border:0;border-top:1px solid #ffffff14;margin:6px 8px}
+.side hr{border:0;border-top:1px solid #ffffff1f;margin:10px 8px 2px}
 .tab{display:flex;align-items:center;gap:11px;padding:12px 13px;color:var(--side-ink);text-align:left;border-radius:10px;font-weight:650;position:relative}
 .tab .ic{width:18px;height:18px}
 .tab.on,.tab:hover{background:var(--side-on);color:#fff}
@@ -274,7 +274,16 @@ body.is-dragging{user-select:none;-webkit-user-select:none;overflow-anchor:none}
 .admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;background:linear-gradient(125deg,var(--paper),var(--brand-soft));border-radius:var(--radius);box-shadow:var(--shadow)}
 .admin-summary{display:flex;flex-wrap:wrap;gap:9px}
 .admin-summary span{padding:8px 11px;border-radius:999px;background:var(--paper);box-shadow:var(--shadow);color:var(--muted);font-size:12px;font-weight:700}
-.user-list .row{flex-wrap:wrap}
+.user-list .row{flex-wrap:wrap;row-gap:8px}
+.user-list .row .grow{flex:1 1 calc(100% - 60px);min-width:0}
+.user-list .row .grow b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user-list .row>.pill{margin-left:50px}
+.user-list .row>.btn{margin-left:auto}.user-list .row>.btn+.btn{margin-left:0}
+/* iPhone: los campos de fecha no se salen ni se desalinean */
+.two{align-items:start}.two>*{min-width:0}
+.field input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:46px;line-height:22px;text-align:left}
+.field input[type=date]::-webkit-date-and-time-value{text-align:left}
+.side .sec-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6f7c94;padding:14px 13px 4px}
 @media (max-width:899px){
   .week-compare-cards{grid-template-columns:1fr}
   .admin-toolbar{flex-direction:column;align-items:stretch}

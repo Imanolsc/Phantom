@@ -181,16 +181,16 @@ const ICON = {
 const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
 // Menú lateral (en el móvil se despliega con ☰ o deslizando desde el borde izquierdo)
 // Mismo menú que la app original (+ Cardio)
-const MENU = () => [['home', 'Inicio', 'home'], ['exercises', 'Ejercicios', 'workout'], ['routines', 'Rutinas', 'list'], ['workout', 'Entrenamiento', 'pulse'],
-  ['cardio', 'Cardio', 'run'], ['history', 'Historial', 'clock'], ['progress', 'Progreso', 'progress'],
-  ...(S.profile?.role === 'Administrador' ? [['admin', 'Administración', 'gear']] : []), ['settings', 'Mi perfil', 'user']];
+const MENU = () => [['home', 'Inicio', 'home'], ['workout', 'Entrenamiento', 'pulse'], ['history', 'Historial', 'clock'], ['progress', 'Progreso', 'progress'],
+  'Planificar', ['routines', 'Rutinas', 'list'], ['exercises', 'Ejercicios', 'workout'], ['cardio', 'Cardio', 'run'],
+  'Cuenta', ...(S.profile?.role === 'Administrador' ? [['admin', 'Administración', 'gear']] : []), ['settings', 'Mi perfil', 'user']];
 function go(view, params = {}) { S.view = view; S.params = params; closeSheet(); closeMenu(); render(); window.scrollTo(0, 0); }
 const openMenu = () => { $('.side')?.classList.add('open'); $('.menu-bg')?.classList.add('open'); };
 const closeMenu = () => { $('.side')?.classList.remove('open'); $('.menu-bg')?.classList.remove('open'); };
 
 function shell(title, body, { back = null, actions = '', sub = '' } = {}) {
   const cur = { 'routine-edit': 'routines', more: 'settings' }[S.view] || S.view;
-  const nav = MENU().map(m => m ? `<button class="tab ${cur === m[0] ? 'on' : ''}" data-go="${m[0]}">${ic(m[2])}<span>${m[1]}</span>${m[0] === 'workout' && D().activeWorkout ? '<i class="live"></i>' : ''}</button>` : '<hr>').join('');
+  const nav = MENU().map(m => typeof m === 'string' ? `<hr><p class="sec-label">${m}</p>` : `<button class="tab ${cur === m[0] ? 'on' : ''}" data-go="${m[0]}">${ic(m[2])}<span>${m[1]}</span>${m[0] === 'workout' && D().activeWorkout ? '<i class="live"></i>' : ''}</button>`).join('');
   return `${B.demo ? '<div class="demo-bar">MODO DEMO · datos de prueba, no se toca tu cuenta real</div>' : ''}
   <div class="layout">
     <div class="menu-bg" data-action="close-menu"></div>
