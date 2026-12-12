@@ -19,8 +19,10 @@ Deno.serve(async req => {
     const {data:caller,error:profileError}=await admin.from('profiles').select('id,username,role').eq('id',user.id).single();
     if (profileError || !caller) return reply({error:'Perfil no encontrado.'},403);
 
+    // El cuerpo de un PUT solo se puede leer una vez: se guarda aquí para el bloque de administración.
+    let putBody:any=null;
     if (req.method==='PUT') {
-      const body=await req.json();
+      const body=putBody=await req.json();
       if (body.action==='update-self') {
         if (!usernameOK(body.username)) return reply({error:'El usuario debe tener entre 3 y 32 caracteres (letras, números, punto, guion o guion bajo).'},400);
         const {error}=await admin.from('profiles').update({username:body.username}).eq('id',user.id);
@@ -55,7 +57,7 @@ Deno.serve(async req => {
       return reply({id:data.user.id,username:b.username,role:b.role},201);
     }
     if (req.method==='PUT') {
-      const b=await req.json(); if(b.action!=='update-user') return reply({error:'Acción no válida.'},400);
+      const b=putBody||{}; if(b.action!=='update-user') return reply({error:'Acción no válida.'},400);
       if (!usernameOK(b.username) || !['Administrador','Usuario'].includes(b.role)) return reply({error:'Usuario o rol no válido.'},400);
       const targetId=String(b.id||''); const {data:target,error:targetError}=await admin.from('profiles').select('id,username,role').eq('id',targetId).single();
       if(targetError || !target) return reply({error:'Usuario no encontrado.'},404);

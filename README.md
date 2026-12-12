@@ -56,3 +56,10 @@ npx http-server wwwroot -p 8080
 ```
 
 Abre `http://localhost:8080`. No se necesita IIS ni instalar una base de datos en el dispositivo.
+
+## Phantom 2 (diciembre 2026)
+
+- **Datos protegidos**: la app no guarda nada hasta haber cargado tus datos; el servidor bloquea guardados que borren varios entrenamientos de golpe y guarda copia de cada versión (tabla `workspace_backups`). Se pueden restaurar desde *Más › Ajustes › Copias de seguridad*. Ver [`supabase/migrations/20261212_copias_y_guardado_seguro.sql`](supabase/migrations/20261212_copias_y_guardado_seguro.sql) (ya aplicado).
+- **Modo demo para probar cambios**: abre la web con `?demo` al final (por ejemplo `http://localhost:8080/?demo`). Usa datos de ejemplo guardados en el navegador y nunca se conecta a Supabase. Úsalo siempre que se edite el código.
+- **Entreno flexible**: añadir ejercicios no planeados, cambiar un ejercicio por otro, reordenar, notas, series de calentamiento, dropsets, temporizador de descanso, "última vez" y sugerencia de progresión.
+- **Cardio**, historial con calendario, progreso con 1RM estimado y récords, exportación CSV/JSON e instalación en el móvil (Añadir a pantalla de inicio).
